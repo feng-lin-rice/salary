@@ -217,9 +217,18 @@ async function verifyPassword() {
             setDeduction('slip-loss', d.loss);
             document.getElementById('slip-missing').innerText = d.missing;
             document.getElementById('slip-latecount').innerText = d.lateCount + " 次";
+            const bonusPublished = typeof d.bonus === 'number' && Number.isFinite(d.bonus);
             document.getElementById('slip-total').innerText = formatCurrency(d.totalSalary);
+            const bonusLabel = bonusPublished && typeof d.bonusRate === 'number' ? '獎金 ' + d.bonusRate + '%' : '獎金';
+            document.getElementById('slip-bonus-label').innerText = bonusLabel;
+            document.getElementById('slip-bonus').innerText = bonusPublished ? formatCurrency(d.bonus) : '獎金尚未公布';
+            document.getElementById('slip-final-label').innerText = bonusPublished ? '最終應領' : '目前應領';
+            const payable = d.finalSalary ?? d.totalSalary;
+            document.getElementById('slip-final').innerText = formatCurrency(payable);
+            document.getElementById('slip-bonus-tip').style.display = bonusPublished ? 'none' : '';
             const lateDeduction = Number(d.lateMin) * 10;
-            document.getElementById('salary-calculation').innerText = `${formatCurrency(d.hourlyWage)} × ${d.hours} 小時－遲到 ${formatCurrency(lateDeduction)}－預支 ${formatCurrency(d.advance)}－營損 ${formatCurrency(d.loss)}＝${formatCurrency(d.totalSalary)}`;
+            const bonusLine = bonusPublished ? '＋' + bonusLabel + ' ' + formatCurrency(d.bonus) : '';
+            document.getElementById('salary-calculation').innerText = `${formatCurrency(d.hourlyWage)} × ${d.hours} 小時${bonusLine}－遲到 ${formatCurrency(lateDeduction)}－預支 ${formatCurrency(d.advance)}－營損／短少 ${formatCurrency(d.loss)}＝${formatCurrency(payable)}`;
             
             document.getElementById('preview-box').style.display = 'none';
             document.getElementById('action-btn').style.display = 'block'; 
