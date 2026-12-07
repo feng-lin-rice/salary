@@ -252,7 +252,7 @@ async function verifyPassword() {
 }
 
 function formatCurrency(value) {
-    return `NT$ ${Number(value || 0).toLocaleString('zh-TW', { maximumFractionDigits: 2 })}`;
+    return `NT$ ${Number(value || 0).toLocaleString('zh-TW', { maximumFractionDigits: 0 })}`;
 }
 
 function setDeduction(id, value) {
